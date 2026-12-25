@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — APPEARL PLUS Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👗</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="admin-wrapper">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="admin-sidebar-brand">
+      APPEARL<span>+</span>
+      <small>Admin Dashboard</small>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-label">Main</div>
+      <a href="dashboard.html" class="sidebar-link active"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+      <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i> Products</a>
+      <a href="orders.html" class="sidebar-link"><i class="bi bi-receipt"></i> Orders</a>
+      <div class="sidebar-nav-label">Store</div>
+      <a href="settings.html" class="sidebar-link"><i class="bi bi-gear"></i> Settings</a>
+      <div class="sidebar-nav-label">Storefront</div>
+      <a href="../index.html" class="sidebar-link" target="_blank"><i class="bi bi-box-arrow-up-right"></i> View Store</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div id="sidebar-user" class="mb-2" style="color:rgba(255,255,255,0.65);"></div>
+      <a href="#" id="btn-logout"><i class="bi bi-box-arrow-left me-1"></i>Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <!-- Top bar -->
+    <div class="admin-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-menu-toggle" id="btn-menu-toggle"><i class="bi bi-list"></i></button>
+        <div class="admin-topbar-title">Dashboard</div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-muted small" id="topbar-date"></span>
+        <a href="../index.html" class="btn btn-sm btn-outline-secondary" target="_blank" style="font-size:12px;">
+          <i class="bi bi-box-arrow-up-right me-1"></i>View Store
+        </a>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="admin-content">
+      <div class="mb-4">
+        <h4 id="dash-greeting" class="mb-0" style="font-family:'Playfair Display',serif;"></h4>
+        <p class="text-muted small mb-0">Here's what's happening with your store today.</p>
+      </div>
+
+      <!-- Stats Row 1 — Products -->
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card d-flex justify-content-between align-items-start">
+            <div>
+              <div class="stat-label">Total Products</div>
+              <div class="stat-value" id="stat-total-products">—</div>
+            </div>
+            <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card d-flex justify-content-between align-items-start">
+            <div>
+              <div class="stat-label">Available</div>
+              <div class="stat-value text-success" id="stat-available">—</div>
+            </div>
+            <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card d-flex justify-content-between align-items-start">
+            <div>
+              <div class="stat-label">Out of Stock</div>
+              <div class="stat-value text-danger" id="stat-out-of-stock">—</div>
+            </div>
+            <div class="stat-icon"><i class="bi bi-x-circle"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card d-flex justify-content-between align-items-start">
+            <div>
+              <div class="stat-label">Total Revenue</div>
+              <div class="stat-value text-gold" id="stat-revenue" style="font-size:1.3rem;">—</div>
+            </div>
+            <div class="stat-icon"><i class="bi bi-currency-exchange"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Row 2 — Orders -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-4">
+          <div class="stat-card d-flex justify-content-between align-items-start">
+            <div>
+              <div class="stat-label">Total Orders</div>
+              <div class="stat-value" id="stat-total-orders">—</div>
+            </div>
+            <div class="stat-icon"><i class="bi bi-receipt"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-4">
+          <div class="stat-card d-flex justify-content-between align-items-start">
+            <div>
+              <div class="stat-label">Pending Orders</div>
+              <div class="stat-value text-warning" id="stat-pending-orders">—</div>
+            </div>
+            <div class="stat-icon"><i class="bi bi-clock"></i></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-4">
+          <div class="stat-card d-flex justify-content-between align-items-start">
+            <div>
+              <div class="stat-label">Delivered</div>
+              <div class="stat-value text-success" id="stat-completed-orders">—</div>
+            </div>
+            <div class="stat-icon"><i class="bi bi-house-check"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="row g-3 mb-4">
+        <div class="col-12">
+          <div class="admin-card">
+            <div class="admin-card-header">Quick Actions</div>
+            <div class="admin-card-body d-flex flex-wrap gap-2">
+              <a href="products.html#add" class="btn-admin-gold btn">
+                <i class="bi bi-plus-lg me-1"></i>Add Product
+              </a>
+              <a href="orders.html" class="btn btn-outline-secondary btn-sm" style="font-size:12px;">
+                <i class="bi bi-receipt me-1"></i>View Orders
+              </a>
+              <a href="settings.html" class="btn btn-outline-secondary btn-sm" style="font-size:12px;">
+                <i class="bi bi-gear me-1"></i>Settings
+              </a>
+              <a href="../index.html" class="btn btn-outline-secondary btn-sm" target="_blank" style="font-size:12px;">
+                <i class="bi bi-eye me-1"></i>Preview Store
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          Recent Orders
+          <a href="orders.html" style="font-size:12px;color:var(--gold);">View all</a>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="recent-orders-table">
+              <tr><td colspan="6" class="text-center text-muted py-4">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-3 text-muted" style="font-size:11px;">
+        <i class="bi bi-info-circle me-1"></i>
+        All statistics are calculated from orders stored in this browser. Data is not shared across devices.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/products.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+<script>
+  Products.seedProducts();
+  Dashboard.init();
+
+  document.getElementById('sidebar-user').textContent = `Signed in as ${Admin.getCurrentUser()}`;
+  document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('en-NG', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+
+  document.getElementById('btn-logout').addEventListener('click', e => {
+    e.preventDefault();
+    if (confirm('Sign out?')) Admin.logout();
+  });
+
+  // Mobile sidebar
+  const sidebar = document.getElementById('admin-sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  document.getElementById('btn-menu-toggle').addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    backdrop.classList.toggle('show');
+  });
+  backdrop.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('show');
+  });
+</script>
+</body>
+</html>
